@@ -13,6 +13,9 @@ const PERIODS: { value: Period; label: string }[] = [
   { value: 'month', label: 'Mensual' },
 ]
 
+const ghostButton =
+  'rounded-lg border border-line bg-surface/80 px-3 py-1.5 text-neutral-300 transition hover:border-accent hover:text-accent'
+
 export default function App() {
   const [expenses, setExpenses] = useState<Expense[]>(loadExpenses)
   const [period, setPeriod] = useState<Period>('day')
@@ -77,20 +80,19 @@ export default function App() {
   }
 
   return (
-    <main className="mx-auto grid max-w-3xl gap-6 px-4 py-10 text-neutral-900">
+    <main className="mx-auto grid max-w-3xl gap-6 px-4 py-10 text-neutral-200">
       <header className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-xl font-semibold tracking-tight">Gastos</h1>
+        <h1 className="bg-gradient-to-r from-accent to-accent-2 bg-clip-text text-2xl font-bold tracking-tight text-transparent">
+          Gastos
+        </h1>
         <div className="flex gap-2 text-xs">
-          <button onClick={exportJSON} className="rounded-lg border border-neutral-200 px-3 py-1.5 hover:bg-neutral-50">
+          <button onClick={exportJSON} className={ghostButton}>
             Exportar JSON
           </button>
-          <button onClick={exportCSV} className="rounded-lg border border-neutral-200 px-3 py-1.5 hover:bg-neutral-50">
+          <button onClick={exportCSV} className={ghostButton}>
             Exportar CSV
           </button>
-          <button
-            onClick={() => fileInput.current?.click()}
-            className="rounded-lg border border-neutral-200 px-3 py-1.5 hover:bg-neutral-50"
-          >
+          <button onClick={() => fileInput.current?.click()} className={ghostButton}>
             Importar
           </button>
           <input
@@ -108,7 +110,9 @@ export default function App() {
       </header>
 
       {message && (
-        <p className="rounded-lg bg-neutral-100 px-3 py-2 text-sm text-neutral-600">{message}</p>
+        <p className="rounded-lg border border-accent/30 bg-accent/10 px-3 py-2 text-sm text-accent">
+          {message}
+        </p>
       )}
 
       <ExpenseForm
@@ -119,13 +123,15 @@ export default function App() {
       />
 
       <section className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex rounded-lg border border-neutral-200 p-0.5 text-sm">
+        <div className="flex rounded-lg border border-line bg-surface/80 p-0.5 text-sm">
           {PERIODS.map((option) => (
             <button
               key={option.value}
               onClick={() => setPeriod(option.value)}
-              className={`rounded-md px-3 py-1.5 ${
-                period === option.value ? 'bg-neutral-900 text-white' : 'text-neutral-600 hover:bg-neutral-50'
+              className={`rounded-md px-3 py-1.5 transition ${
+                period === option.value
+                  ? 'bg-gradient-to-r from-accent to-accent-2 font-semibold text-ink'
+                  : 'text-neutral-400 hover:bg-white/5'
               }`}
             >
               {option.label}
@@ -136,21 +142,21 @@ export default function App() {
           <button
             aria-label="Período anterior"
             onClick={() => setAnchor((current) => shift(period, current, -1))}
-            className="rounded-md border border-neutral-200 px-2 py-1 hover:bg-neutral-50"
+            className={ghostButton}
           >
             ‹
           </button>
-          <span className="min-w-48 text-center text-neutral-600">{formatRange(period, anchor)}</span>
+          <span className="min-w-48 text-center text-neutral-400">{formatRange(period, anchor)}</span>
           <button
             aria-label="Período siguiente"
             onClick={() => setAnchor((current) => shift(period, current, 1))}
-            className="rounded-md border border-neutral-200 px-2 py-1 hover:bg-neutral-50"
+            className={ghostButton}
           >
             ›
           </button>
           <button
             onClick={() => setAnchor(new Date())}
-            className="rounded-md border border-neutral-200 px-2 py-1 hover:bg-neutral-50"
+            className={ghostButton}
           >
             Hoy
           </button>
