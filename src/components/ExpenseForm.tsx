@@ -40,15 +40,15 @@ export function ExpenseForm({ editing, onSubmit, onCancelEdit }: Props) {
   }
 
   const field =
-    'w-full rounded-lg border border-neutral-200 bg-white px-3 py-2 text-sm outline-none focus:border-neutral-900'
+    'w-full rounded-lg border border-line bg-ink/60 px-3 py-2 text-sm text-neutral-100 outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/30'
 
   return (
     <form
       onSubmit={handleSubmit}
-      className="grid gap-3 rounded-2xl border border-neutral-200 bg-white p-4 sm:grid-cols-[8rem_8rem_1fr_auto] sm:items-end"
+      className="grid gap-3 rounded-2xl border border-line bg-surface/80 p-4 shadow-lg shadow-black/30 backdrop-blur sm:grid-cols-[8rem_8rem_1fr_auto] sm:items-end"
     >
       <label className="grid gap-1">
-        <span className="text-xs text-neutral-500">Fecha</span>
+        <span className="text-xs text-neutral-400">Fecha</span>
         <input
           type="date"
           value={form.date}
@@ -57,7 +57,7 @@ export function ExpenseForm({ editing, onSubmit, onCancelEdit }: Props) {
         />
       </label>
       <label className="grid gap-1">
-        <span className="text-xs text-neutral-500">Monto</span>
+        <span className="text-xs text-neutral-400">Monto</span>
         <input
           inputMode="decimal"
           placeholder="0.00"
@@ -67,7 +67,7 @@ export function ExpenseForm({ editing, onSubmit, onCancelEdit }: Props) {
         />
       </label>
       <label className="grid gap-1">
-        <span className="text-xs text-neutral-500">Categoría</span>
+        <span className="text-xs text-neutral-400">Categoría</span>
         <select
           value={form.category}
           onChange={(e) => setForm({ ...form, category: e.target.value })}
@@ -79,7 +79,7 @@ export function ExpenseForm({ editing, onSubmit, onCancelEdit }: Props) {
         </select>
       </label>
       <label className="grid gap-1 sm:col-span-3">
-        <span className="text-xs text-neutral-500">Nota</span>
+        <span className="text-xs text-neutral-400">Nota</span>
         <input
           placeholder="Opcional"
           value={form.note}
@@ -90,7 +90,7 @@ export function ExpenseForm({ editing, onSubmit, onCancelEdit }: Props) {
       <div className="flex gap-2">
         <button
           type="submit"
-          className="rounded-lg bg-neutral-900 px-4 py-2 text-sm font-medium text-white hover:bg-neutral-700"
+          className="rounded-lg bg-gradient-to-r from-accent to-accent-2 px-4 py-2 text-sm font-semibold text-ink shadow-lg shadow-accent/25 transition hover:brightness-110"
         >
           {editing ? 'Guardar' : 'Agregar'}
         </button>
@@ -98,13 +98,13 @@ export function ExpenseForm({ editing, onSubmit, onCancelEdit }: Props) {
           <button
             type="button"
             onClick={onCancelEdit}
-            className="rounded-lg border border-neutral-200 px-4 py-2 text-sm hover:bg-neutral-50"
+            className="rounded-lg border border-line px-4 py-2 text-sm text-neutral-300 transition hover:bg-white/5"
           >
             Cancelar
           </button>
         )}
       </div>
-      {error && <p className="text-sm text-red-600 sm:col-span-4">{error}</p>}
+      {error && <p className="text-sm text-rose-400 sm:col-span-4">{error}</p>}
     </form>
   )
 }
